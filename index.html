@@ -2,334 +2,130 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Scratch Profile Picture Fetcher</title>
+  <title>Scratch 90x90 Avatar</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --muted: #6b7280;
-      --text: #e5e7eb;
-      --accent: #60a5fa;
-      --error: #f87171;
-      --ok: #34d399;
-      --border: #1f2937;
-      --input: #0b1220;
-    }
-    html, body {
-      background: linear-gradient(180deg, #0b1020, #0f172a 35%, #0b1020 100%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
-      margin: 0;
-      min-height: 100%;
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 6rem auto;
-      padding: 0 1rem;
-    }
-    header h1 {
-      font-size: 1.75rem;
-      margin: 0 0 0.25rem 0;
-      letter-spacing: 0.2px;
-    }
-    header p {
-      margin: 0 0 1.5rem 0;
-      color: var(--muted);
-    }
-    .card {
-      background: rgba(17, 24, 39, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
-      backdrop-filter: saturate(120%) blur(8px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-    }
-    .row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0.75rem;
-      align-items: center;
-    }
-    label {
-      display: block;
-      font-size: 0.95rem;
-      margin-bottom: 0.5rem;
-      color: var(--muted);
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 0.8rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-    }
-    input[type="text"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
-    }
-    button {
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b1220;
-      color: var(--text);
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    button:hover { border-color: var(--accent); }
-    .status {
-      min-height: 1.25rem;
-      font-size: 0.95rem;
-      margin-top: 0.75rem;
-      color: var(--muted);
-    }
-    .status.ok { color: var(--ok); }
-    .status.err { color: var(--error); }
-    .result {
-      margin-top: 1rem;
-      display: none;
-    }
-    .avatar {
-      display: inline-flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      background: rgba(255,255,255,0.02);
-    }
-    .avatar img {
-      width: 90px;
-      height: 90px;
-      border-radius: 10px;
-      image-rendering: auto;
-    }
-    .meta {
-      display: grid;
-      gap: 0.35rem;
-      font-size: 0.95rem;
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-    .linkish {
-      padding: 0.35rem 0.6rem;
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-    code {
-      background: #0b1220;
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.35rem;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-      word-break: break-all;
-    }
-    .sizes {
-      margin-top: 0.75rem;
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .sizes a {
-      text-decoration: none;
-      padding: 0.35rem 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      background: #0b1220;
-      font-size: 0.9rem;
-    }
-    footer {
-      margin-top: 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-    }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; background: #0f172a; color: #e5e7eb; }
+    .card { max-width: 560px; padding: 1rem; border: 1px solid #1f2937; border-radius: 12px; background: #111827; }
+    label { color: #9ca3af; display: block; margin-bottom: 0.5rem; }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+    input { padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid #1f2937; background: #0b1220; color: #e5e7eb; }
+    input:focus { outline: none; border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(96,165,250,.25); }
+    button { padding: 0.7rem 1rem; border-radius: 10px; border: 1px solid #1f2937; background: #0b1220; color: #e5e7eb; cursor: pointer; }
+    .status { margin-top: 0.6rem; font-size: 0.95rem; color: #9ca3af; min-height: 1.2rem; }
+    .status.ok { color: #34d399; }
+    .status.err { color: #f87171; }
+    .result { margin-top: 1rem; display: none; }
+    .avatar { display: flex; align-items: center; gap: 1rem; }
+    .avatar img { width: 90px; height: 90px; border-radius: 10px; }
+    code { background: #0b1220; border: 1px solid #1f2937; padding: 0.2rem 0.35rem; border-radius: 6px; }
+    a.link { text-decoration: none; padding: 0.35rem 0.6rem; border: 1px solid #1f2937; border-radius: 8px; color: #e5e7eb; background: #0b1220; font-size: 0.9rem; }
+    .links { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Scratch Profile Picture Fetcher</h1>
-      <p>Type a Scratch username to fetch its profile image via api.scratch.mit.edu.</p>
-    </header>
+  <div class="card">
+    <h1>Scratch 90x90 Avatar</h1>
+    <form id="form" autocomplete="off" novalidate>
+      <label for="username">Username</label>
+      <div class="row">
+        <input id="username" name="username" type="text" placeholder="griffpatch" spellcheck="false" />
+        <button type="submit">Fetch</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
 
-    <div class="card">
-      <form id="form" autocomplete="off" novalidate>
-        <label for="username">Username</label>
-        <div class="row">
-          <input id="username" name="username" type="text" placeholder="griffpatch" inputmode="latin" spellcheck="false" />
-          <button type="submit" aria-label="Fetch">Fetch</button>
-        </div>
-        <div id="status" class="status" role="status" aria-live="polite"></div>
-      </form>
-
-      <div id="result" class="result">
-        <div class="avatar">
-          <img id="avatar-img" alt="Scratch profile avatar" src="" />
-          <div class="meta">
-            <div><strong id="out-username"></strong></div>
-            <div>Best image URL: <code id="out-url"></code></div>
-            <div class="links">
-              <a id="open-url" class="linkish" href="#" target="_blank" rel="noopener">Open image</a>
-              <button id="copy-url" class="linkish" type="button">Copy URL</button>
-              <a id="open-profile" class="linkish" href="#" target="_blank" rel="noopener">Open Scratch profile</a>
-            </div>
-            <div class="sizes" id="sizes"></div>
+    <div id="result" class="result">
+      <div class="avatar">
+        <img id="avatar" alt="Scratch profile avatar 90x90" src="" />
+        <div>
+          <div><strong id="out-name"></strong></div>
+          <div>image URL: <code id="out-url"></code></div>
+          <div class="links">
+            <a id="open-img" class="link" href="#" target="_blank" rel="noopener">Open image</a>
+            <a id="open-profile" class="link" href="#" target="_blank" rel="noopener">Open profile</a>
           </div>
         </div>
       </div>
     </div>
-
-    <footer>
-      Uses the public endpoint https://api.scratch.mit.edu/users/{username}
-    </footer>
   </div>
 
-  <script>
-    const $ = (sel) => document.querySelector(sel);
-    const statusEl = $("#status");
-    const inputEl = $("#username");
-    const resultEl = $("#result");
-    const imgEl = $("#avatar-img");
-    const outUserEl = $("#out-username");
-    const outUrlEl = $("#out-url");
-    const openUrlEl = $("#open-url");
-    const copyBtn = $("#copy-url");
-    const openProfileEl = $("#open-profile");
-    const sizesEl = $("#sizes");
+<script>
+const $ = (s) => document.querySelector(s);
+const input = $("#username");
+const statusEl = $("#status");
+const resultEl = $("#result");
+const imgEl = $("#avatar");
+const outName = $("#out-name");
+const outUrl = $("#out-url");
+const openImg = $("#open-img");
+const openProfile = $("#open-profile");
 
-    function endpointForUser(u) {
-      return "https://api.scratch.mit.edu/users/" + encodeURIComponent(u);
+function setStatus(msg, kind) {
+  statusEl.textContent = msg || "";
+  statusEl.className = "status " + (kind || "");
+}
+
+function endpoint(username) {
+  return "https://api.scratch.mit.edu/users/" + encodeURIComponent(username.trim());
+}
+
+async function fetchAvatar90(username) {
+  const u = (username || "").trim();
+  if (!u) {
+    resultEl.style.display = "none";
+    setStatus("Enter a username.", "");
+    return;
+  }
+  setStatus("Fetching...", "");
+  try {
+    const res = await fetch(endpoint(u), { headers: { "Accept": "application/json" } });
+    if (!res.ok) {
+      if (res.status === 404) throw new Error("User not found.");
+      throw new Error("Request failed with status " + res.status + ".");
     }
+    const data = await res.json();
 
-    function normalizeUsername(u) {
-      return (u || "").trim();
-    }
+    // Strictly read profile.images["90x90"]
+    const url = data && data.profile && data.profile.images && data.profile.images["90x90"];
+    if (!url) throw new Error("profile.images[\"90x90\"] is missing for this user.");
 
-    function setStatus(msg, kind) {
-      statusEl.textContent = msg || "";
-      statusEl.className = "status " + (kind || "");
-    }
+    const name = data.username || u;
+    imgEl.src = url;
+    imgEl.alt = "Avatar for " + name + " (90x90)";
+    outName.textContent = name;
+    outUrl.textContent = url;
+    openImg.href = url;
+    openProfile.href = "https://scratch.mit.edu/users/" + encodeURIComponent(name) + "/";
 
-    function pickBestImage(images) {
-      // Prefer the largest known sizes; fall back to any provided key.
-      const prefs = ["90x90", "60x60", "55x55", "50x50", "100x100"];
-      for (const k of prefs) {
-        if (images && images[k]) return { key: k, url: images[k] };
-      }
-      // Fallback: first truthy value
-      if (images) {
-        for (const k in images) {
-          if (images[k]) return { key: k, url: images[k] };
-        }
-      }
-      return null;
-    }
+    resultEl.style.display = "block";
+    setStatus("Success.", "ok");
+  } catch (e) {
+    resultEl.style.display = "none";
+    setStatus(e.message || "Something went wrong.", "err");
+  }
+}
 
-    async function fetchAvatar(username) {
-      username = normalizeUsername(username);
-      if (!username) {
-        resultEl.style.display = "none";
-        setStatus("Enter a username.", "");
-        return;
-      }
-      setStatus("Fetching...", "");
-      try {
-        const res = await fetch(endpointForUser(username), { headers: { "Accept": "application/json" } });
-        if (!res.ok) {
-          if (res.status === 404) {
-            throw new Error("User not found.");
-          }
-          throw new Error("Request failed with status " + res.status + ".");
-        }
-        const data = await res.json();
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  fetchAvatar90(input.value);
+});
 
-        const images = data && data.profile && data.profile.images ? data.profile.images : null;
-        const best = pickBestImage(images);
-        if (!best) {
-          throw new Error("No profile images found for this user.");
-        }
+// Optional: auto-fetch as you type with a short debounce
+let t = null;
+input.addEventListener("input", () => {
+  clearTimeout(t);
+  t = setTimeout(() => fetchAvatar90(input.value), 500);
+});
 
-        // Populate UI
-        const profileUrl = "https://scratch.mit.edu/users/" + encodeURIComponent(data.username || username) + "/";
-        outUserEl.textContent = data.username || username;
-        imgEl.src = best.url;
-        imgEl.alt = "Avatar for " + (data.username || username);
-        outUrlEl.textContent = best.url;
-        openUrlEl.href = best.url;
-        openProfileEl.href = profileUrl;
-
-        // Render size variants if available
-        sizesEl.innerHTML = "";
-        if (images && typeof images === "object") {
-          Object.keys(images).forEach(key => {
-            if (!images[key]) return;
-            const a = document.createElement("a");
-            a.href = images[key];
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.textContent = key;
-            sizesEl.appendChild(a);
-          });
-        }
-
-        resultEl.style.display = "block";
-        setStatus("Success.", "ok");
-      } catch (err) {
-        resultEl.style.display = "none";
-        setStatus(err.message || "Something went wrong.", "err");
-      }
-    }
-
-    // Debounce helper to auto-fetch as you type
-    function debounce(fn, delay) {
-      let t = null;
-      return function(...args) {
-        clearTimeout(t);
-        t = setTimeout(() => fn.apply(this, args), delay);
-      };
-    }
-
-    const autoFetch = debounce(() => fetchAvatar(inputEl.value), 500);
-
-    // Wire up events
-    document.getElementById("form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      fetchAvatar(inputEl.value);
-    });
-    inputEl.addEventListener("input", autoFetch);
-
-    copyBtn.addEventListener("click", async () => {
-      const url = outUrlEl.textContent.trim();
-      if (!url) return;
-      try {
-        await navigator.clipboard.writeText(url);
-        setStatus("Copied image URL to clipboard.", "ok");
-      } catch {
-        setStatus("Could not copy to clipboard. You can copy the URL manually.", "err");
-      }
-    });
-
-    // Support pre-filling via ?user=username
-    (function initFromQuery() {
-      const p = new URLSearchParams(location.search);
-      const u = p.get("user");
-      if (u) {
-        inputEl.value = u;
-        fetchAvatar(u);
-      }
-    })();
-  </script>
+// Support ?user=<username>
+(function init() {
+  const u = new URLSearchParams(location.search).get("user");
+  if (u) {
+    input.value = u;
+    fetchAvatar90(u);
+  }
+})();
+</script>
 </body>
 </html>
